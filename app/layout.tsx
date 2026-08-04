@@ -1,24 +1,35 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono, Exo_2 } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Cả 3 font đều phải có subset "vietnamese", nếu không các ký tự
+// có dấu (ỗ, ế, ạ, ự...) sẽ không có glyph và bị fallback sang font hệ thống.
+const sans = Be_Vietnam_Pro({
+  variable: "--font-sans-vi",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const mono = JetBrains_Mono({
+  variable: "--font-mono-vi",
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
+});
+
+const display = Exo_2({
+  variable: "--font-display-vi",
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Unity Developer",
+  title: "Đỗ Tiến Đạt | Unity Developer",
   description:
-    "Unity Developer portfolio showcasing game projects, skills, and experience.",
+    "Portfolio của Đỗ Tiến Đạt — Unity Developer. Tổng hợp các dự án game 2D/3D, kỹ năng và thông tin liên hệ.",
 };
 
 export default function RootLayout({
@@ -27,9 +38,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ colorScheme: "dark" }}>
+    // suppressHydrationWarning: một số extension trình duyệt chèn class/attribute
+    // vào <html> trước khi React hydrate (vd: class "mdl-js"), gây hydration mismatch.
+    <html lang="vi" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${sans.variable} ${mono.variable} ${display.variable} antialiased`}
+        suppressHydrationWarning
       >
         <Navbar />
         {children}

@@ -1,9 +1,9 @@
-import SectionHeading from "./SectionHeading";
 import type { SocialLink } from "@/types";
 
 interface ContactSectionProps {
   email: string;
   socialLinks: SocialLink[];
+  resumeUrl: string;
 }
 
 const socialIcons: Record<string, React.ReactNode> = {
@@ -27,37 +27,66 @@ const socialIcons: Record<string, React.ReactNode> = {
 export default function ContactSection({
   email,
   socialLinks,
+  resumeUrl,
 }: ContactSectionProps) {
   return (
-    <section id="contact" className="px-6 py-24">
-      <div className="mx-auto max-w-2xl text-center">
-        <SectionHeading
-          title="Get In Touch"
-          subtitle="Interested in working together? Let's connect!"
-        />
+    <section
+      id="contact"
+      className="relative scroll-mt-20 overflow-hidden border-t border-card-border px-6 py-28"
+    >
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-3/10 blur-[130px]" />
+
+      <div className="relative mx-auto max-w-2xl text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent-3">
+          ▸ Game Over? Insert Coin
+        </p>
+        <h2 className="mt-3 font-display text-4xl font-black uppercase sm:text-5xl">
+          <span className="neon-text-3">Liên hệ</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-muted">
+          Bạn quan tâm đến việc hợp tác? Hãy kết nối với mình nhé!
+        </p>
 
         <a
           href={`mailto:${email}`}
-          className="inline-block text-xl font-medium text-purple-400 transition-colors hover:text-purple-300"
+          className="mt-8 inline-block font-display text-lg font-bold text-accent-3 transition-opacity hover:opacity-80 sm:text-2xl"
+          style={{ textShadow: "0 0 12px rgba(0,255,157,0.5)" }}
         >
           {email}
         </a>
 
-        <div className="mt-8 flex justify-center gap-6">
-          {socialLinks.map((link) => (
-            <a
-              key={link.platform}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted transition-colors hover:text-purple-400"
-              aria-label={link.platform}
-            >
-              {socialIcons[link.platform] ?? (
-                <span className="text-sm font-medium">{link.platform}</span>
-              )}
-            </a>
-          ))}
+        <div className="mt-10 flex justify-center gap-5">
+          {socialLinks.map((link, i) => {
+            const accents = ["hover:text-accent-1", "hover:text-accent-2", "hover:text-accent-4"];
+            return (
+              <a
+                key={link.platform}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex h-12 w-12 items-center justify-center rounded-full border border-card-border bg-card-bg text-muted transition-all hover:scale-110 hover:border-current ${accents[i % accents.length]}`}
+                aria-label={link.platform}
+              >
+                {socialIcons[link.platform] ?? (
+                  <span className="text-sm font-medium">{link.platform}</span>
+                )}
+              </a>
+            );
+          })}
+        </div>
+
+        <div className="mt-10">
+          <a
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-accent-4/50 px-7 py-3 font-display text-sm font-bold uppercase tracking-wider text-accent-4 transition-colors hover:bg-accent-4/10"
+          >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Tải CV
+          </a>
         </div>
       </div>
     </section>

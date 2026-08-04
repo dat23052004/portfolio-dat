@@ -4,10 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "CV", href: "#cv" },
-  { label: "Contact", href: "#contact" },
+  { label: "Dự án", href: "#projects" },
+  { label: "Liên hệ", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -24,16 +22,16 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-background/80 shadow-lg shadow-black/20 backdrop-blur-md"
+          ? "border-b border-card-border bg-background/80 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-xl font-bold text-transparent"
+          className="font-display text-lg font-black uppercase tracking-wider neon-text-1"
         >
-          Portfolio
+          Portfolio-dat2305
         </Link>
 
         {/* Desktop nav */}
@@ -42,7 +40,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-muted transition-colors hover:text-foreground"
+              className="font-mono text-sm uppercase tracking-wide text-muted transition-colors hover:text-accent-1"
             >
               {link.label}
             </a>
@@ -53,20 +51,20 @@ export default function Navbar() {
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="flex flex-col gap-1.5 sm:hidden"
-          aria-label="Toggle menu"
+          aria-label="Mở menu"
         >
           <span
-            className={`h-0.5 w-6 bg-foreground transition-all duration-300 ${
+            className={`h-0.5 w-6 bg-accent-1 transition-all duration-300 ${
               menuOpen ? "translate-y-2 rotate-45" : ""
             }`}
           />
           <span
-            className={`h-0.5 w-6 bg-foreground transition-all duration-300 ${
+            className={`h-0.5 w-6 bg-accent-1 transition-all duration-300 ${
               menuOpen ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`h-0.5 w-6 bg-foreground transition-all duration-300 ${
+            className={`h-0.5 w-6 bg-accent-1 transition-all duration-300 ${
               menuOpen ? "-translate-y-2 -rotate-45" : ""
             }`}
           />
@@ -82,7 +80,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-sm text-muted transition-colors hover:text-foreground"
+                className="font-mono text-sm uppercase tracking-wide text-muted transition-colors hover:text-accent-1"
               >
                 {link.label}
               </a>

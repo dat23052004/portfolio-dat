@@ -2,33 +2,27 @@ import type { Skill } from "@/types";
 
 export const skills: Skill[] = [
   {
-    category: "Game Engines",
+    category: "Game Engine",
     items: ["Unity"],
   },
   {
-    category: "Programming",
-    items: ["C#", "C++", "Java"],
+    category: "Lập trình",
+    items: ["C#", "Java"],
   },
   {
-    category: "Unity Systems",
-    items: [
-      "Physics",
-      "Animation",
-      "UI Toolkit",
-      "Addressables",
-    ],
+    category: "Hệ thống Unity",
+    items: ["Physics", "Animation", "UI Toolkit", "Addressables"],
   },
   {
-    category: "Tools & Platforms",
-    items: ["Git", "GitLB,","Docker"],
+    category: "Công cụ & Nền tảng",
+    items: ["Git", "GitLab", "Docker"],
   },
   {
-    category: "Concepts",
+    category: "Kiến thức nền tảng",
     items: [
       "OOP & Design Patterns",
       "ECS Architecture",
-      "Performance Optimization",
-      "CI/CD",
+      "Tối ưu hiệu năng",
     ],
   },
 ];

@@ -1,25 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0f;
-  --foreground: #e4e4e7;
-  --accent-purple: #a855f7;
-  --accent-blue: #3b82f6;
-  --card-bg: #12121a;
-  --card-border: #1e1e2e;
-  --muted: #71717a;
+  /* Base dark canvas */
+  --background: #05060c;
+  --background-2: #090b15;
+  --foreground: #e6e7ef;
+  --muted: #8a8ca6;
+
+  /* Surfaces */
+  --card-bg: #0c0e1a;
+  --card-border: #1b1f36;
+
+  /* 4 neon arcade accents */
+  --accent-1: #00eaff; /* cyan   */
+  --accent-2: #ff2e97; /* magenta */
+  --accent-3: #00ff9d; /* lime   */
+  --accent-4: #ffcf2e; /* amber  */
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-2: var(--background-2);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --color-card-bg: var(--card-bg);
   --color-card-border: var(--card-border);
-  --color-muted: var(--muted);
-  --color-accent-purple: var(--accent-purple);
-  --color-accent-blue: var(--accent-blue);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-accent-1: var(--accent-1);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-accent-4: var(--accent-4);
+
+  --font-sans: var(--font-sans-vi);
+  --font-mono: var(--font-mono-vi);
+  --font-display: var(--font-display-vi);
 }
 
 html {
@@ -30,75 +44,100 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* Subtle arcade grid backdrop */
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(0, 234, 255, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(255, 46, 151, 0.06), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  background-attachment: fixed;
 }
 
-/* Keyframe Animations */
+/* ── Neon helpers ─────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display-vi), var(--font-sans-vi), sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.neon-text-1 { color: var(--accent-1); text-shadow: 0 0 8px rgba(0, 234, 255, 0.55), 0 0 22px rgba(0, 234, 255, 0.3); }
+.neon-text-2 { color: var(--accent-2); text-shadow: 0 0 8px rgba(255, 46, 151, 0.55), 0 0 22px rgba(255, 46, 151, 0.3); }
+.neon-text-3 { color: var(--accent-3); text-shadow: 0 0 8px rgba(0, 255, 157, 0.55), 0 0 22px rgba(0, 255, 157, 0.3); }
+.neon-text-4 { color: var(--accent-4); text-shadow: 0 0 8px rgba(255, 207, 46, 0.55), 0 0 22px rgba(255, 207, 46, 0.3); }
+
+/* Per-section accent variable, set inline as --accent */
+.accent-glow {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent),
+              0 0 24px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.accent-border { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.accent-text { color: var(--accent); text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
+.accent-bg-soft { background-color: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* ── Keyframes ────────────────────────────────────────────── */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes gradientShift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 @keyframes bounceGentle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
-@keyframes glowPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(168, 85, 247, 0.2);
-  }
+@keyframes neonFlicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.55; }
 }
 
-/* Utility animation classes */
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
 }
 
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradientShift 6s ease infinite;
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.animate-bounce-gentle {
-  animation: bounceGentle 2s ease-in-out infinite;
+/* ── Utility animation classes ────────────────────────────── */
+.animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+.animate-gradient { background-size: 200% 200%; animation: gradientShift 6s ease infinite; }
+.animate-bounce-gentle { animation: bounceGentle 2s ease-in-out infinite; }
+.animate-flicker { animation: neonFlicker 4s linear infinite; }
+.animate-marquee { animation: marquee 22s linear infinite; }
+
+/* Scanline overlay for "arcade screen" feel */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
 }
 
-.animate-glow-pulse {
-  animation: glowPulse 3s ease-in-out infinite;
-}
-
-/* Scroll reveal - hidden by default, shown when intersecting */
+/* Scroll reveal */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
-
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);

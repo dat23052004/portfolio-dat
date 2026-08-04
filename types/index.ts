@@ -12,6 +12,8 @@ export interface Project {
   links: { label: string; url: string }[];
   featured: boolean;
   order: number;
+  /** Dự án đang cập nhật — chưa có video/hình ảnh thật */
+  comingSoon?: boolean;
 }
 
 export interface Skill {
