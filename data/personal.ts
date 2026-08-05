@@ -11,17 +11,22 @@ export const personalInfo: PersonalInfo = {
   email: "dat2305204@gmail.com",
   socialLinks: [
     { platform: "GitHub", url: "https://github.com/dat23052004" },
-    { platform: "LinkedIn", url: "https://linkedin.com/in/yourusername" },
-    { platform: "Itch.io", url: "https://yourusername.itch.io" },
+    { platform: "Facebook", url: "https://fb.com/dat23052004" },
   ],
   resumeUrl: "/images/profile/cv.pdf",
 };
 
 export const education: Education[] = [
   {
-    institution: "Đại học FPT",
+    institution: "Đại học FPT Hà Nội",
     degree: "Kỹ thuật Phần mềm",
     period: "2022 - 2026",
-    details: "Sinh viên năm cuối",
+    details: "Sinh viên năm 4 — GPA 3.2",
+  },
+  {
+    institution: "HB Academy",
+    degree: "Khóa đào tạo Unity",
+    period: "2024",
+    details: "Đã tốt nghiệp",
   },
 ];

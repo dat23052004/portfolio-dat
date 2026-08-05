@@ -20,7 +20,9 @@ export const projects: Project[] = [
     techStack: ["Unity", "C#", "DOTween", "ScriptableObjects", "UGUI"],
     role: "Solo Developer",
     duration: "2025 - 2026",
-    links: [],
+    links: [
+      { label: "GitHub", url: "https://github.com/dat23052004/Magic_Bloom" },
+    ],
     featured: true,
     order: 1,
   },
@@ -44,7 +46,9 @@ export const projects: Project[] = [
     techStack: ["Unity", "C#", "Addressables", "DOTween", "ScriptableObjects", "Physics"],
     role: "Solo Developer",
     duration: "2025 - 2026",
-    links: [],
+    links: [
+      { label: "GitHub", url: "https://github.com/dat23052004/Antistress" },
+    ],
     featured: false,
     order: 2,
   },
@@ -88,7 +92,9 @@ export const projects: Project[] = [
     techStack: ["Unity", "C#", "Physics", "Animation"],
     role: "Solo Developer",
     duration: "2024 - 2025",
-    links: [],
+    links: [
+      { label: "GitHub", url: "https://github.com/dat23052004/MoveStopMove1" },
+    ],
     featured: false,
     order: 4,
   },

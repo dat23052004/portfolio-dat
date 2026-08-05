@@ -1,28 +1,35 @@
 import type { Skill } from "@/types";
 
+// Đồng bộ theo mục KỸ NĂNG trong CV (Do_Tien_Dat_CV.pdf).
 export const skills: Skill[] = [
   {
-    category: "Game Engine",
-    items: ["Unity"],
+    category: "Ngôn ngữ",
+    items: ["C#", "OOP", "async/await"],
   },
   {
-    category: "Lập trình",
-    items: ["C#", "Java"],
-  },
-  {
-    category: "Hệ thống Unity",
-    items: ["Physics", "Animation", "UI Toolkit", "Addressables"],
-  },
-  {
-    category: "Công cụ & Nền tảng",
-    items: ["Git", "GitLab", "Docker"],
-  },
-  {
-    category: "Kiến thức nền tảng",
+    category: "Unity",
     items: [
-      "OOP & Design Patterns",
-      "ECS Architecture",
-      "Tối ưu hiệu năng",
+      "Unity 2D",
+      "Unity 3D",
+      "UI Toolkit",
+      "Animation",
+      "Physics",
+      "Input System",
+      "Addressables",
+      "Cinemachine",
+      "Particle System",
     ],
+  },
+  {
+    category: "Kiến trúc & Workflow",
+    items: ["Prefab workflow", "ScriptableObject", "Event System"],
+  },
+  {
+    category: "Tối ưu",
+    items: ["Object pooling", "Caching logic"],
+  },
+  {
+    category: "Version Control",
+    items: ["Git", "GitHub"],
   },
 ];
