@@ -15,8 +15,8 @@ export default function ScrollToTop() {
 
   return (
     <button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-card-border bg-card-bg text-accent-1 shadow-lg transition-all hover:border-accent-1/60 hover:shadow-[0_0_20px_-4px_var(--accent-1)]"
+      onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
+      className="fixed bottom-3 right-3 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-card-border bg-card-bg text-accent-1 shadow-lg transition-all hover:border-accent-1/60 hover:shadow-[0_0_20px_-4px_var(--accent-1)]"
       aria-label="Lên đầu trang"
     >
       <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

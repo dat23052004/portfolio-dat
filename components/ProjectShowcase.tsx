@@ -1,123 +1,27 @@
-import Image from "next/image";
 import Link from "next/link";
-import YouTubeEmbed from "./YouTubeEmbed";
+import ProjectVideo from "./ProjectVideo";
 import type { Project } from "@/types";
 
-interface ProjectShowcaseProps {
-  project: Project;
-  index: number;
-}
-
-const ACCENTS = ["#00eaff", "#ff2e97", "#00ff9d", "#ffcf2e"];
-
-export default function ProjectShowcase({ project, index }: ProjectShowcaseProps) {
-  const accent = ACCENTS[index % ACCENTS.length];
-  const reversed = index % 2 === 1;
-  const number = String(index + 1).padStart(2, "0");
-
+export default function ProjectShowcase({project, lead = false}: {project: Project; lead?: boolean}) {
+  const href = "/projects/" + project.slug;
+  const Heading = lead ? "h2" : "h3";
   return (
-    <section
-      style={{ "--accent": accent } as React.CSSProperties}
-      className="relative scroll-mt-20 border-t border-card-border px-6 py-14 sm:py-20"
-    >
-      {/* Soft accent glow */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          background: `radial-gradient(circle at ${reversed ? "85%" : "15%"} 40%, ${accent}, transparent 55%)`,
-        }}
-      />
-
-      <div className="relative mx-auto max-w-6xl">
-        <div
-          className={`grid items-center gap-10 lg:grid-cols-2 ${
-            reversed ? "lg:[&>*:first-child]:order-2" : ""
-          }`}
-        >
-          {/* Media */}
-          <div>
-            {project.youtubeVideoId ? (
-              <div className="scanlines accent-glow overflow-hidden rounded-xl">
-                <YouTubeEmbed videoId={project.youtubeVideoId} title={project.title} />
-              </div>
-            ) : project.thumbnailUrl ? (
-              <div className="accent-glow relative aspect-video overflow-hidden rounded-xl bg-card-bg">
-                <Image
-                  src={project.thumbnailUrl}
-                  alt={project.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-            ) : (
-              <div className="accent-border flex aspect-video items-center justify-center rounded-xl border border-dashed bg-card-bg">
-                <span className="font-display text-sm uppercase tracking-widest accent-text">
-                  Sắp ra mắt
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Content */}
-          <div>
-            <div className="flex items-center gap-4">
-              <span
-                className="font-display text-5xl font-black accent-text sm:text-6xl"
-              >
-                {number}
-              </span>
-              {project.comingSoon && (
-                <span className="accent-bg-soft accent-text rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wider">
-                  Đang cập nhật
-                </span>
-              )}
-              {project.featured && !project.comingSoon && (
-                <span className="accent-bg-soft accent-text rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wider">
-                  ★ Nổi bật
-                </span>
-              )}
-            </div>
-
-            <h3 className="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
-              {project.title}
-            </h3>
-
-            <div className="mt-3 flex flex-wrap items-center gap-3 font-mono text-xs text-muted">
-              <span>{project.role}</span>
-              <span className="h-1 w-1 rounded-full bg-muted" />
-              <span>{project.duration}</span>
-            </div>
-
-            <p className="mt-5 leading-relaxed text-muted">
-              {project.shortDescription}
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="accent-border accent-text rounded-md border bg-card-bg px-2.5 py-1 font-mono text-xs"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {!project.comingSoon && (
-              <Link
-                href={`/projects/${project.slug}`}
-                className="accent-border accent-text mt-7 inline-flex items-center gap-2 rounded-full border px-6 py-2.5 font-display text-sm font-bold uppercase tracking-wider transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)]"
-              >
-                Xem chi tiết
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
-            )}
-          </div>
-        </div>
+    <article id={project.slug} className="flex min-w-0 scroll-mt-4 flex-col">
+      {lead && <p className="eyebrow mb-4">Dự án nổi bật</p>}
+      <div className="overflow-hidden rounded-2xl border border-card-border bg-card-bg">
+        <ProjectVideo project={project} />
       </div>
-    </section>
+      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
+        <Heading className="font-display text-3xl font-bold"><Link href={href}>{project.title}</Link></Heading>
+        <span className="text-xs text-muted">{project.role} · {project.duration}</span>
+      </div>
+      <p className="mt-3 grow text-sm leading-6 text-muted">{project.shortDescription}</p>
+      <p className="mt-4 font-mono text-xs leading-5 text-accent-1">{project.techStack.slice(2,5).join(" · ")}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
+        <Link className="btn" aria-label={"Chi tiết " + project.title} href={href}>Xem chi tiết →</Link>
+        {project.playUrl && <a href={project.playUrl} target="_blank" rel="noopener noreferrer">Chơi trên itch.io ↗</a>}
+        {project.links.map(link => <a href={link.url} key={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+      </div>
+    </article>
   );
 }

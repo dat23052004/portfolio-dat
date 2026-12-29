@@ -1,93 +1,23 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
-
-const navLinks = [
-  { label: "Dự án", href: "#projects" },
-  { label: "Liên hệ", href: "#contact" },
-];
+import { personalInfo } from "@/data/personal";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <nav
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "border-b border-card-border bg-background/80 backdrop-blur-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link
-          href="/"
-          className="font-display text-lg font-black uppercase tracking-wider neon-text-1"
-        >
-          Portfolio-dat2305
+    <nav aria-label="Điều hướng chính" className="fixed inset-x-0 top-0 z-50 border-b border-card-border bg-background/95 backdrop-blur">
+      <div className="wrap flex h-16 items-center justify-between gap-2">
+        <Link href="/" className="flex items-center gap-3 font-display text-lg font-bold" aria-label="Đỗ Tiến Đạt · Trang chủ">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" className="text-accent-1" aria-hidden="true">
+            <path fillRule="evenodd" d="M2 3H20V6H25V10H29V22H25V26H20V29H2ZM10 10V14H6V18H10V22H14V18H18V14H14V10ZM21 14V18H25V14Z"/>
+          </svg>
+          <span className="hidden sm:block">Đỗ Tiến Đạt</span>
         </Link>
-
-        {/* Desktop nav */}
-        <div className="hidden gap-8 sm:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-mono text-sm uppercase tracking-wide text-muted transition-colors hover:text-accent-1"
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="flex items-center gap-3 text-xs font-medium sm:gap-8 sm:text-sm">
+          <Link href="/#projects">Dự án</Link>
+          <Link href="/#skills">Kỹ năng</Link>
+          <Link href="/#contact">Liên hệ</Link>
+          <a className="rounded-lg border border-accent-1/50 px-3 py-2 text-accent-1" href={personalInfo.resumeUrl} target="_blank" rel="noopener">CV ↗</a>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="flex flex-col gap-1.5 sm:hidden"
-          aria-label="Mở menu"
-        >
-          <span
-            className={`h-0.5 w-6 bg-accent-1 transition-all duration-300 ${
-              menuOpen ? "translate-y-2 rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`h-0.5 w-6 bg-accent-1 transition-all duration-300 ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`h-0.5 w-6 bg-accent-1 transition-all duration-300 ${
-              menuOpen ? "-translate-y-2 -rotate-45" : ""
-            }`}
-          />
-        </button>
       </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="border-t border-card-border bg-background/95 backdrop-blur-md sm:hidden">
-          <div className="flex flex-col gap-4 px-6 py-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="font-mono text-sm uppercase tracking-wide text-muted transition-colors hover:text-accent-1"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
     </nav>
   );
 }

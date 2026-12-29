@@ -2,10 +2,9 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import YouTubeEmbed from "@/components/YouTubeEmbed";
+import ProjectPlayLink from "@/components/ProjectPlayLink";
+import ProjectVideo from "@/components/ProjectVideo";
 import SkillBadge from "@/components/SkillBadge";
-
-const ACCENTS = ["#00eaff", "#ff2e97", "#00ff9d", "#ffcf2e"];
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -17,6 +16,11 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
     return {
       title: project ? `${project.title} | Đỗ Tiến Đạt` : "Dự án",
       description: project?.shortDescription,
+      openGraph: project && {
+        title: project.title + " | Đỗ Tiến Đạt",
+        description: project.shortDescription,
+        images: [{ url: project.thumbnailUrl, alt: project.title }],
+      },
     };
   });
 }
@@ -30,8 +34,9 @@ export default async function ProjectPage({
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const accent = ACCENTS[(project.order - 1) % ACCENTS.length];
+  const accent = "var(--accent-1)";
 
+  const portraitGrid = project.imageLayout === "portrait-grid";
   const currentIndex = projects.findIndex((p) => p.slug === slug);
   const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
   const nextProject =
@@ -45,49 +50,33 @@ export default async function ProjectPage({
       <div className="mx-auto max-w-4xl">
         {/* Back link */}
         <Link
-          href="/#projects"
+          href={"/#" + project.slug}
           className="mb-8 inline-flex items-center gap-2 font-mono text-sm text-muted transition-colors hover:text-accent-1"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
-          Quay lại dự án
+          Quay lại danh sách
         </Link>
 
         {/* Title & Meta */}
-        <h1 className="font-display text-4xl font-black uppercase sm:text-5xl">
-          <span className="accent-text">{project.title}</span>
-        </h1>
-        <div className="mt-4 flex flex-wrap items-center gap-4 font-mono text-sm text-muted">
-          <span>{project.role}</span>
-          <span className="h-1 w-1 rounded-full bg-muted" />
-          <span>{project.duration}</span>
+        <div className="flex flex-wrap items-center justify-between gap-5">
+          <div>
+            <h1 className="font-display text-4xl font-black uppercase sm:text-5xl">
+              <span className="accent-text">{project.title}</span>
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center gap-4 font-mono text-sm text-muted">
+              <span>{project.role}</span>
+              <span className="h-1 w-1 rounded-full bg-muted" />
+              <span>{project.duration}</span>
+            </div>
+          </div>
+          {project.playUrl && <ProjectPlayLink href={project.playUrl} label={project.playLabel} />}
         </div>
 
-        {/* YouTube Video */}
-        {project.youtubeVideoId && (
-          <div className="scanlines accent-glow mt-8 overflow-hidden rounded-xl">
-            <YouTubeEmbed videoId={project.youtubeVideoId} title={project.title} />
-          </div>
-        )}
-
-        {/* Screenshots */}
-        {project.images.length > 0 && (
-          <div className="mt-8 flex gap-4 overflow-x-auto pb-2">
-            {project.images.map((img, i) => (
-              <div
-                key={i}
-                className="relative aspect-[9/16] w-52 flex-shrink-0 overflow-hidden rounded-xl border border-card-border bg-card-bg"
-              >
-                <Image
-                  src={img}
-                  alt={`${project.title} ảnh ${i + 1}`}
-                  fill
-                  className="object-contain"
-                  sizes="208px"
-                />
-              </div>
-            ))}
+        {(project.showcase || project.trailerUrl || project.youtubeVideoId) && (
+          <div className="border border-card-border mt-8 overflow-hidden rounded-xl">
+            <ProjectVideo project={project} detailed />
           </div>
         )}
 
@@ -96,8 +85,18 @@ export default async function ProjectPage({
           <h2 className="mb-4 font-display text-xl font-bold uppercase accent-text">
             Về dự án
           </h2>
-          <p className="leading-relaxed text-muted">{project.fullDescription}</p>
+          <p className="whitespace-pre-line leading-relaxed text-muted">{project.fullDescription}</p>
         </div>
+
+        <section className="mt-9">
+          <h2 className="mb-4 font-display text-xl font-bold">Phần mình thực hiện</h2>
+          {project.engineering.map(({title,text}) => (
+            <div key={title} className="grid gap-2 border-t border-card-border py-5 sm:grid-cols-[1fr_2fr] sm:gap-6">
+              <h3 className="font-semibold text-accent-1">{title}</h3>
+              <p className="leading-7 text-muted">{text}</p>
+            </div>
+          ))}
+        </section>
 
         {/* Tech Stack */}
         <div className="mt-10">
@@ -111,6 +110,43 @@ export default async function ProjectPage({
           </div>
         </div>
 
+        {project.images.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-4 font-display text-xl font-bold uppercase accent-text">
+              Hình ảnh trong game
+            </h2>
+            <div className={portraitGrid ? "grid grid-cols-2 gap-4 md:grid-cols-4" : "grid gap-4 sm:grid-cols-2"}>
+              {project.images.map((img) => (
+                <a
+                  key={img.src}
+                  href={img.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-xl focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                >
+                  <span
+                    className={`relative block overflow-hidden rounded-xl border border-card-border bg-card-bg transition-colors group-hover:border-[var(--accent)] ${
+                      portraitGrid ? "aspect-[9/16]" : "aspect-video"
+                    }`}
+                  >
+                    <Image
+                      src={img.src}
+                      alt=""
+                      fill
+                      sizes={portraitGrid ? "(max-width: 767px) 45vw, 212px" : "(max-width: 640px) 100vw, 440px"}
+                      className="object-contain"
+                    />
+                  </span>
+                  <span className="mt-2 block text-sm text-muted group-hover:text-foreground">
+                      {img.alt}
+                    </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {project.youtubeVideoId && <a className="btn mt-8" href={"https://www.youtube.com/watch?v=" + project.youtubeVideoId} target="_blank" rel="noopener noreferrer">Xem trên YouTube ↗</a>}
         {/* Links */}
         {project.links.length > 0 && (
           <div className="mt-10 flex flex-wrap gap-3">
