@@ -1,4 +1,5 @@
 export type Project = {
+  cardLayout?: "wide";
   imageLayout: "landscape" | "portrait-grid";
   images: { src: string; alt: string }[];
   engineering: {title: string; text: string}[];

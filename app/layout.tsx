@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     title: "Đỗ Tiến Đạt | Unity Developer",
-    description: "5 dự án Unity 2D và 3D, từ giải đố đến đối kháng nhiều người chơi. Xem gameplay, mã nguồn và CV.",
+    description: "6 dự án Unity 2D và 3D, từ giải đố đến đối kháng nhiều người chơi. Xem gameplay, mã nguồn và CV.",
     images: [{ url: "/gameplay/paw-arena/cover.webp", alt: "Paw Arena" }],
   },
   description:
